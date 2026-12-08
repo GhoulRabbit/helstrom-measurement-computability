@@ -1,0 +1,6 @@
+Geometric tail identities: 14 passed
+Diagonal separators and optimal scores: 405 passed
+Finite moving-column decodings: 3600 passed
+Faithful relative-order blocks: 216 passed
+Projection column and tail identities: 372 passed
+Luders reconstructions including zero outputs: 240 passed

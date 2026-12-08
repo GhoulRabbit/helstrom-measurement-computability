@@ -1,0 +1,180 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathbb N}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\WKL}{\mathsf{WKL}}
+\newcommand{\Lim}{\mathsf{lim}}
+\newcommand{\weq}{\equiv_{\mathrm W}}
+\newcommand{\Hweak}{\mathsf H_{\mathrm w}}
+\newcommand{\Hstrong}{\mathsf H_{\mathrm s}}
+\newcommand{\projw}{\mathsf P_{\mathrm w}}
+\newcommand{\projs}{\mathsf P_{\mathrm s}}
+\newcommand{\ketbra}[2]{\lvert #1\rangle\langle #2\rvert}
+\hypersetup{pdftitle={Choosing an optimal measurement for binary quantum state discrimination},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Choosing an optimal measurement for binary quantum state discrimination\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+8 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+Two density operators on a separable infinite-dimensional Hilbert space are given with trace-norm error bounds. We determine the Weihrauch degree of selecting an effect that attains their optimal binary discrimination probability. Specifying the matrix entries of an arbitrary optimal effect has degree weak Kőnig's lemma. Specifying its action on vectors has degree limit, as does specifying even the matrix entries of an optimal projection. The latter lower bound holds for commuting inputs and also, in a separate construction, for arbitrarily small relative perturbations of a fixed faithful Gibbs state with its entire diagonal prescribed. If a common diagonalizing basis is supplied, a projection in the strong representation has degree weak Kőnig's lemma. The same distinction classifies the construction of an arbitrary optimal instrument and of a Lüders instrument when both return trace-norm output states.
+
+\section{The decision problem}
+An unknown state is drawn with equal prior probabilities from \(\rho\) and \(\sigma\). Guess \(\rho\) on the first outcome of the measurement \((E,I-E)\), where an \emph{effect} is a bounded operator \(0\le E\le I\). Its success probability is
+\[
+s(E)=\tfrac12\bigl(1+\tr((\rho-\sigma)E)\bigr).
+\]
+The Holevo--Helstrom formula computes the best success probability from a trace norm \cite[Theorem 3.4]{watrous}. Suppose a laboratory also asks for a description of a measurement attaining that value. It may want the probabilities for individual probes, the action of the effect on an input vector, or the state returned after recording an outcome. We ask how much information is needed to produce these descriptions uniformly from the two states.
+
+Throughout, \(\HH=\ell^2(\N;\mathbb C)\) has its standard basis \((e_j)_{j\ge0}\). A trace-norm name of a state gives finitely supported matrices over \(\mathbb Q(i)\) with errors at most \(2^{-k}\) in trace norm, for each requested \(k\). A \emph{weak name} of an effect gives all its matrix entries to requested precision. A \emph{strong name} gives a finite rational vector approximating \(Ee_j\) in norm within \(2^{-k}\), uniformly in \(j,k\). The bound \(\|E\|\le1\) extends either representation to the usual weak or strong tests on arbitrary named vectors. Polarization also identifies the weak name with the ability to compute outcome probabilities on pure probes.
+
+Write \(\Hweak,\Hstrong\) for selection of any optimal effect in the respective representations. Write \(\projw,\projs\) for the variants requiring an orthogonal projection. To say that \(F\) is Weihrauch reducible to \(G\) means that a computable procedure forms one input to \(G\) and a second procedure, using the original data and any valid answer from \(G\), computes an answer to \(F\). We use \(\WKL\) for closed choice on Cantor space. An input describes a nonempty closed set by enumerating basic open subsets of its complement, and an answer is a point of the set. The degree \(\Lim\) takes coordinatewise limits of eventually constant sequences of natural numbers. Equivalently it decides, in parallel for countably many binary streams, whether each stream ever contains a one. We use the standard strict inequality \(\WKL<_{\mathrm W}\Lim\) \cite{bg}.
+
+\begin{theorem}\label{main}
+For trace-norm input states, the optimal value is computable and
+\[
+        \Hweak\weq\WKL,\qquad
+        \Hstrong\weq\projw\weq\projs\weq\Lim .
+\]
+All four degrees persist upon restricting the input to commuting pairs. When the two states are diagonal in a supplied computable orthonormal basis, all four tasks have degree \(\WKL\).
+\end{theorem}
+
+Neumann, Pape and Streicher study effective representations of quantum states, observables and closed subspaces \cite{nps}. Brattka and Dillhage treat spectral computation for compact self-adjoint operators \cite{bd}. The dependence of uniform choice on weak versus strong output also occurs in Neumann's analysis of Hilbert-space fixed points \cite{neumann}. Our input here is a pair of trace-class states. The lower bounds must apply to \emph{every} optimal effect, including arbitrary behavior on the zero eigenspace of their difference. The constructions below enforce these bounds on specific pairs and distinguish output of classical measurement statistics from output of a postmeasurement state.
+
+\section{The optimal face and its weak names}
+Let \(D=\rho-\sigma\), and \(D=D_+-D_-\) be its positive and negative parts. Denote the closures of their ranges by \(V_+\) and \(V_-\). Since \(\tr D=0\), \(\tr D_+=\tfrac12\|D\|_1\). For every effect,
+\[
+\tr D_+-\tr(DE)=
+\tr\!\left(D_+^{1/2}(I-E)D_+^{1/2}\right)
+ +\tr\!\left(D_-^{1/2}E D_-^{1/2}\right).
+\]
+Each term is the squared Hilbert--Schmidt norm of the corresponding product of square roots. Equality holds precisely when \(E\) is the identity on \(V_+\) and zero on \(V_-\). Self-adjointness leaves \(\ker D\) invariant, and any effect on that subspace is allowed. In particular the projection onto \(V_+\) is optimal. The maximum \(v=\tfrac12+\tfrac14\|D\|_1\) is computable by approximating \(D\) in trace norm and computing singular values of the finite matrices.
+
+\begin{lemma}\label{weakbound}
+An optimal effect in the weak representation is computable using one application of closed choice on Cantor space.
+\end{lemma}
+\begin{proof}
+Use the square \([-1,1]^2\) for the real and imaginary parts of each matrix entry. Their countable product is the computable image of Cantor space by binary expansions and interleaving. Impose Hermitian symmetry and, for every finite vector \(x\) over \(\mathbb Q(i)\), the closed tests
+\[
+                   0\le \langle x,Ex\rangle\le \|x\|^2 .
+\]
+A matrix passing them extends to a positive contraction. The Cauchy--Schwarz inequality for positive forms and the upper bound give a bounded extension from the dense rational subspace. Choose finite rational Hermitian \(D_k\) with \(\|D_k-D\|_1\le 2^{-k}\) by symmetrizing an approximation. Impose the additional closed tests
+\[
+             \big|\operatorname{Re}\tr(D_k E)-\tfrac12\|D\|_1\big|\le 2^{-k}
+             \qquad(k\ge1).
+\]
+The trace error on effects is bounded by \(2^{-k}\). The intersection therefore consists of exactly the optimal effects. All violations are effectively open in the product, and the intersection contains the projection onto \(V_+\). Pulling the tests back to Cantor space gives the required choice instance.
+\end{proof}
+
+\begin{lemma}\label{diag}
+Even on states diagonal in the standard basis, returning weak entries costs at least \(\WKL\). A common diagonalizing basis, when supplied as a uniformly named orthonormal basis, suffices to construct an optimal projection in the strong representation with \(\WKL\).
+\end{lemma}
+\begin{proof}
+Use the separation principle equivalent to \(\WKL\) \cite{bg,gm}. Given disjoint enumerated sets \(A,B\subseteq\N\), it returns a binary sequence which is one on \(A\) and zero on \(B\). Use two basis vectors \(u_n,v_n\) per index and a separate vector \(g\). If \(n\) first enters either set at stage \(t\), assign mass \(a_{nt}=2^{-n-t-4}\). On entry into \(A\), put this mass at \(u_n\) in \(\rho\) and at \(v_n\) in \(\sigma\). On entry into \(B\), reverse the two assignments. Give both states their remaining mass at \(g\). The sum over all \(n,t\ge0\) of the potential masses is \(1/4\). Truncation to \(n,t<N\) omits at most \(2^{-N-1}\) potential mass. Adjusting the mass at \(g\) adds at most the same error. Thus the input names are computable from the enumerations.
+
+For any optimum, \(\langle u_n,Eu_n\rangle\) is one on \(A\) and zero on \(B\). Read it to sufficient accuracy by running the open tests \(>1/3\) and \(<2/3\) in parallel and returning the bit for the first test that succeeds. This always returns a separator.
+
+Conversely, in a supplied common basis the real diagonal entries of \(D\) are computable. Strictly positive and strictly negative entries give disjoint enumerated sets. A separator supplies a diagonal projection which is optimal. Its action on any vector is computable by taking finite sums in the supplied basis. Parseval's identity and the known norm of the input vector give an effective search for a sufficient truncation. The resulting projection therefore has a strong name in the original basis.
+\end{proof}
+
+\section{Strong names and the zero eigenspace}
+A continuous spectral cutoff supplies the upper bound. For \(m\ge1\), define on \([-2,2]\)
+\[ f_m(x)=\min\{1,m\max\{x,0\}\}. \] For each \(m\), rational polynomials uniformly approximate \(f_m\) effectively, for example by Bernstein approximation with its Lipschitz error bound after rescaling the interval. Trace-norm input gives operator-norm approximations to \(D\), hence computable vectors \(f_m(D)e_j\). By the spectral theorem and bounded convergence these tend in norm to \(P e_j\), where \(P=\mathbf1_{(0,\infty)}(D)\). A single \(\Lim\) decides for all \(j,k,N\) whether two terms with indices at least \(N\) are more than \(2^{-k-2}\) apart. This is an enumerable event, and for each \(j,k\) some \(N\) avoids it. Approximating one term beyond that \(N\) gives a strong name of \(P\).
+
+For projections, a weak name already computes a strong name. Indeed, for every \(j\),
+\[
+    \sum_\ell |\langle e_\ell,Pe_j\rangle|^2
+          =\|Pe_j\|^2=\langle e_j,Pe_j\rangle .
+\]
+A finite partial sum can be found whose deficit from the known right hand side is less than any prescribed positive tolerance. Approximating its coefficients gives a norm approximation to \(Pe_j\).
+
+\begin{lemma}\label{moving}
+For commuting input states, every strong name of an optimal effect suffices, on a uniformly constructed family, to decide all the nonemptiness questions in a countable sequence of binary streams.
+\end{lemma}
+\begin{proof}
+Index a computable basis by a vector \(g\), vectors \(u_n\), and vectors \(v_{nt}\) for \(n,t\ge0\). If the first one in stream \(n\) occurs at place \(t\), form
+\[
+    w_{nt}^{\pm}=(u_n\pm v_{nt})/\sqrt2 .
+\]
+Give \(\rho\) mass \(a_{nt}=2^{-n-t-4}\) on \(w_{nt}^+\) and give \(\sigma\) the same mass on \(w_{nt}^-\). Give the remaining common mass to \(g\). Each stream activates at most one pair. Distinct active blocks are orthogonal. The two states have orthogonal supports on every active block and agree on \(g\). The states commute. The preceding truncation bound again supplies trace-norm names uniformly, regardless of which streams stay zero.
+
+An optimal effect satisfies \(Ew_{nt}^+=w_{nt}^+\) and \(Ew_{nt}^-=0\) whenever that block is active. Consequently,
+\[
+                  Eu_n=(u_n+v_{nt})/2 .
+\]
+From the proposed strong name obtain a finite vector \(y_n\) with
+\(\|Eu_n-y_n\|<1/4\). Form the finite set \(F_n\) of positions \(t\) for which \(v_{nt}\) occurs in its support. If the stream ever has a first one, its position belongs to \(F_n\), since a missing coefficient of modulus \(1/2\) would already exceed the error tolerance. Read the stream through the largest position in \(F_n\), or report zero directly when \(F_n\) is empty. This decides nonemptiness also for a never-activated block, where the answer of the optimizer on the kernel can be arbitrary.
+\end{proof}
+
+Lemma~\ref{moving}, the cutoff construction and the conversion for projections give the three limit degrees in Theorem~\ref{main}. Lemmas~\ref{weakbound} and \ref{diag} give the other assertions. In particular, a promise of commutation and the supply of an actual common basis lead to different strong selection problems.
+
+\begin{proposition}\label{faithful}
+Fix the faithful diagonal state \(\tau e_j=q_j e_j\), \(q_j=2^{-j-1}\), and a rational \(0<\eta<1\). The degree of strong effect selection remains \(\Lim\) with \(\sigma=\tau\), \(\rho_{jj}=q_j\) for every \(j\), and
+\((1-\eta)\tau\le\rho\le(1+\eta)\tau\).
+\end{proposition}
+\begin{proof}
+Use the basis labels of Lemma~\ref{moving}, now identified computably and bijectively with the fixed basis. Denote the weight of vector \(u\) by \(q_u\). Upon first activation at \(n,t\), add to \(\tau\) the self-adjoint block
+\[
+      D_{nt}=c_{nt}(\ketbra{u_n}{v_{nt}}+\ketbra{v_{nt}}{u_n}),\qquad
+      c_{nt}=\eta\,2^{-n-t-4}q_{u_n}q_{v_{nt}} .
+\]
+The trace norm is \(2c_{nt}\), so the same two-index truncation computes the sum in trace norm. Every block has zero diagonal. After rescaling the two coordinates by \(\tau^{-1/2}\) within the block, its operator norm is \(c_{nt}/\sqrt{q_{u_n}q_{v_{nt}}}\le\eta\). Orthogonality of all active blocks gives the stated form inequalities first on finite vectors and then on \(\HH\). The resulting \(\rho\) is faithful with trace one. Each active difference block still has eigenvectors \(w_{nt}^{\pm}\) with opposite eigenvalues. Its positive eigenvalue may be arbitrarily small, while the forced coefficient of \(Eu_n\) at \(v_{nt}\) remains \(1/2\). The decoder in Lemma~\ref{moving} thus applies without change.
+\end{proof}
+
+The reference \(\tau\) is the Gibbs state of the number operator with inverse temperature \(\log2\). All number-measurement probabilities are fixed across the instances of Proposition~\ref{faithful}. A different promise can restore computability.
+
+\begin{proposition}\label{injective}
+If \(\ker(\rho-\sigma)=\{0\}\), the unique optimal effect is uniformly computable in the strong representation under this promise.
+\end{proposition}
+\begin{proof}
+The range of the self-adjoint \(D\) is dense. For each \(j,k\), search finite rational vectors \(x\) until \(\|Dx-e_j\|<2^{-k-1}\). The search terminates by density and boundedness of \(D\). Continuous functional calculus computes \(D_+x\), and \(D_+x=P Dx\). Since \(P\) is contractive, approximating \(D_+x\) within \(2^{-k-1}\) gives the requested approximation to \(Pe_j\). The optimal-face description gives uniqueness.
+\end{proof}
+
+\section{Postmeasurement states and approximate tests}
+An instrument here returns the two \emph{unnormalized} positive trace-class output operators on a named input state \(T\). Their traces are the outcome probabilities. We represent an instrument by an evaluator taking a trace-norm name of \(T\) to trace-norm names of these outputs. The sum of the traces is one. For an effect \(E\) write \(E_0=E,\ E_1=I-E\). Its Lüders instrument has outcome maps \(T\mapsto E_b^{1/2}T E_b^{1/2}\).
+
+\begin{theorem}
+Selecting an arbitrary instrument realizing an optimal binary measurement has degree \(\WKL\). Selecting a Lüders instrument realizing an optimal binary measurement has degree \(\Lim\).
+\end{theorem}
+\begin{proof}
+A weakly named effect suffices for the instrument \(T\mapsto\tr(E_bT)\ketbra{g}{g}\), with one fixed computable unit vector \(g\). These measure-and-prepare maps are completely positive, and the two traces sum to \(\tr T\). The trace pairing is computable by finite matrix approximation as in Lemma~\ref{weakbound}. Conversely, the traces returned by any instrument on unit vector states give the quadratic form of its effect. Polarization on single basis vectors and normalized two-term sums recovers all matrix entries. The first assertion follows.
+
+From a strong name of a positive contraction, polynomial approximation to the square root on \([0,1]\) gives strong names of both square roots. Approximating \(T\) by a finite matrix reduces the sandwich \(E_b^{1/2} T E_b^{1/2}\) to a finite sum of outer products of named vectors. Contraction bounds the propagated trace-norm error by the input error.
+
+Conversely let \(A=E^{1/2}\), and evaluate the first operation on the pure state associated to \(u=e_j\), obtaining \(R=\ketbra{Au}{Au}\). Both \(\tr R=\|Au\|^2\) and \(b=\langle u,Ru\rangle=\langle u,Au\rangle^2\) are computable. Positivity gives \(\langle u,Au\rangle=0\) exactly when \(Au=0\), and for \(b>0\) we have
+\[
+                            Au=Ru/\sqrt b .
+\]
+To approximate \(Au\) within \(\epsilon\), test \(\tr R<\epsilon^2\) and \(b>0\) concurrently. The first permits output zero and the second permits computing the displayed vector to any precision. One test always succeeds. This gives a strong name of \(A\), and applying it twice gives a strong name of \(E\). Theorem~\ref{main} now gives the second degree.
+\end{proof}
+
+Finally a supplied positive error allowance changes the selection task. Given rational \(\epsilon>0\), one can compute a finitely supported projection \(Q\) satisfying \(s(Q)>v-\epsilon\). Take a finitely supported Hermitian rational \(D'\) with \(\|D-D'\|_1<\epsilon/2\). The positive spectral projection for \(D'\) attains the supremum for \(D'\) in its finite coordinate subspace. In that subspace enumerate projections onto spans of independent Gaussian rational vectors, including the zero projection. Their matrices are obtained by inverting rational Gram matrices, and these subspaces approximate any subspace of a given dimension by approximating a basis. The score for \(D\) is within \(\tfrac12\|D-D'\|_1\) of the score for \(D'\) uniformly on effects, and the two suprema have the same bound on their difference. Thus the enumeration contains a projection scoring strictly above \(v-\epsilon\). Run the strict score tests in parallel until one succeeds. Its Lüders instrument is computable as well.
+
+\section*{Acknowledgment}
+Zirun Nie requested an independent research problem whose proof and source could be reused. Astra, the GPT-6-family assistant in OpenAI Codex, formulated this selection problem, developed the reductions, checked the mathematical literature and finite instances, and wrote the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{watrous} J. Watrous, \emph{The Theory of Quantum Information}, Cambridge University Press, 2018, \href{https://cs.uwaterloo.ca/~watrous/TQI/TQI.double.3.pdf}{Theorem 3.4}.
+\bibitem{bg} V. Brattka and G. Gherardi, \href{https://arxiv.org/abs/0905.4679}{Weihrauch degrees, omniscience principles and weak computability}, \emph{J. Symbolic Logic} 76 (2011), 143--176.
+\bibitem{gm} G. Gherardi and A. Marcone, \href{https://arxiv.org/abs/0808.1663}{How incomputable is the separable Hahn--Banach theorem?}, \emph{Notre Dame J. Formal Logic} 50 (2009), 393--425.
+\bibitem{nps} E. Neumann, M. Pape and T. Streicher, \href{https://lmcs.episciences.org/4598}{Computability in basic quantum mechanics}, \emph{Logical Methods in Computer Science} 14 (2018), no.~2, article 14.
+\bibitem{bd} V. Brattka and R. Dillhage, \href{https://www.jucs.org/jucs_11_12/computability_of_the_spectrum.html}{Computability of the spectrum of self-adjoint operators}, \emph{J. Universal Computer Science} 11 (2005), 1884--1900.
+\bibitem{neumann} E. Neumann, \href{https://arxiv.org/abs/1506.05127}{Computational problems in metric fixed point theory and their Weihrauch degrees}, \emph{Logical Methods in Computer Science} 11 (2015), no.~4, article 20.
+\end{thebibliography}
+\end{document}
