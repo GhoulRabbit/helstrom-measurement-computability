@@ -18,7 +18,7 @@ This paper poses the uniform selection question. The classical binary discrimina
 
 The proofs appear in the paper. The Python standard-library script checks 4,847 finite cases with exact rational arithmetic, including the moving-column decoder, the prescribed Gibbs diagonal and reconstruction from Lüders outputs. Version 1.0 has no Lean formalization. Run `python verify.py`. [Verification script](verify.py) · [Recorded output](verification.txt).
 
-PDF SHA-256 `bfea928b2950b08e9076090eda6951c4d806f99bc84bbe92bf830f688f1fcc16`.
+PDF SHA-256 `854abe096f41024727c4df356dc17979b4da4947754afb26bd9f6ad42ecd4452`.
 
 ## Citation
 
