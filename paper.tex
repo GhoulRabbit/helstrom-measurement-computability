@@ -37,7 +37,7 @@
 \noindent\textbf{Abstract.}
 Two density operators on a separable infinite-dimensional Hilbert space are given with trace-norm error bounds. We determine the Weihrauch degree of selecting an effect that attains their optimal binary discrimination probability. Specifying the matrix entries of an arbitrary optimal effect has degree weak Kőnig's lemma. Specifying its action on vectors has degree limit, as does specifying even the matrix entries of an optimal projection. The latter lower bound holds for commuting inputs and also, in a separate construction, for arbitrarily small relative perturbations of a fixed faithful Gibbs state with its entire diagonal prescribed. If a common diagonalizing basis is supplied, a projection in the strong representation has degree weak Kőnig's lemma. The same distinction classifies the construction of an arbitrary optimal instrument and of a Lüders instrument when both return trace-norm output states.
 
-\section{The decision problem}
+\section{Optimal measurements for binary state discrimination}
 An unknown state is drawn with equal prior probabilities from \(\rho\) and \(\sigma\). Guess \(\rho\) on the first outcome of the measurement \((E,I-E)\), where an \emph{effect} is a bounded operator \(0\le E\le I\). Its success probability is
 \[
 s(E)=\tfrac12\bigl(1+\tr((\rho-\sigma)E)\bigr).
@@ -169,7 +169,7 @@ To approximate \(Au\) within \(\epsilon\), test \(\tr R<\epsilon^2\) and \(b>0\)
 Finally a supplied positive error allowance changes the selection task. Given rational \(\epsilon>0\), one can compute a finitely supported projection \(Q\) satisfying \(s(Q)>v-\epsilon\). Take a finitely supported Hermitian rational \(D'\) with \(\|D-D'\|_1<\epsilon/2\). The positive spectral projection for \(D'\) attains the supremum for \(D'\) in its finite coordinate subspace. In that subspace enumerate projections onto spans of independent Gaussian rational vectors, including the zero projection. Their matrices are obtained by inverting rational Gram matrices, and these subspaces approximate any subspace of a given dimension by approximating a basis. The score for \(D\) is within \(\tfrac12\|D-D'\|_1\) of the score for \(D'\) uniformly on effects, and the two suprema have the same bound on their difference. Thus the enumeration contains a projection scoring strictly above \(v-\epsilon\). Run the strict score tests in parallel until one succeeds. Its Lüders instrument is computable as well.
 
 \section*{Acknowledgment}
-Zirun Nie requested an independent research problem whose proof and source could be reused. Astra, the GPT-6-family assistant in OpenAI Codex, formulated this selection problem, developed the reductions, checked the mathematical literature and finite instances, and wrote the manuscript.
+I requested an independent research problem whose proof and source could be reused. Astra, an AI assistant from OpenAI, formulated this selection problem, developed the reductions, checked the mathematical literature and finite instances, and wrote the manuscript. The model belonged to the GPT-6 family.
 
 \begin{thebibliography}{9}
 \bibitem{watrous} J. Watrous, \emph{The Theory of Quantum Information}, Cambridge University Press, 2018, \href{https://cs.uwaterloo.ca/~watrous/TQI/TQI.double.3.pdf}{Theorem 3.4}.
